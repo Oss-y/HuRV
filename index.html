@@ -523,8 +523,25 @@
     /* PUBLIC CREW GRID */
     .crew-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
+    }
+    .crew-logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--crew-c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      margin: 4px 0;
+    }
+    .crew-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .crew-card {
       border: 1px solid var(--line);
@@ -1253,45 +1270,45 @@
     const DEPARTMENTS = [
       {
         code: "01",
-        name: { en: "USV Design & Mechanics", tr: "İDA Tasarım & Mekanik" },
+        name: { en: "Design & Mechanics", tr: "Tasarım & Mekanik" },
         desc: {
-          en: "End-to-end naval architecture: hull form design, Rhino 3D modeling, OpenFOAM CFD resistance & stability analysis, main propulsion/battery sizing, and composite hull fabrication.",
-          tr: "Uçtan uca gemi mühendisliği: gövde formu tasarımı, Rhino 3D modelleme, OpenFOAM CFD direnç ve stabilite analizleri, ana itki/batarya seçimi ve gövde üretimi."
+          en: "End-to-end naval architecture and mechanical engineering: hull form design, Rhino CAD, OpenFOAM CFD resistance & stability analysis, propulsion mounts, waterproofing, and fabrication.",
+          tr: "Uçtan uca gemi ve mekanik mühendisliği: gövde formu tasarımı, Rhino CAD, OpenFOAM CFD direnç/stabilite analizleri, itki montajı, sızdırmazlık ve gövde üretimi."
         },
         bullets: {
-          en: ["Hull geometry, hydrostatics & intact stability", "OpenFOAM CFD & Sea State 2 seakeeping", "Watertight battery/electronics bay & prop guards", "Main propulsion, power & battery selection"],
-          tr: ["Gövde geometrisi, hidrostatik ve stabilite", "OpenFOAM CFD ve Sea State 2 denizcilik", "Su geçirmez bölme ve pervane koruma kafesleri", "Ana itki, sistem ve batarya seçimi"]
+          en: ["Hull geometry, hydrostatics & intact stability", "OpenFOAM CFD & Sea State 2 seakeeping", "Watertight compartments, flanges & prop guards", "3D-printed testbed & composite hull fabrication"],
+          tr: ["Gövde geometrisi, hidrostatik ve stabilite", "OpenFOAM CFD ve Sea State 2 denizcilik", "Su geçirmez bölmeler, flanşlar ve pervane koruması", "3D baskı test gövdesi ve kompozit üretim"]
         }
       },
       {
         code: "02",
-        name: { en: "Comms & Autonomy", tr: "Haberleşme & Otonomi" },
+        name: { en: "Comms & Energy", tr: "Haberleşme & Enerji" },
         desc: {
-          en: "Split cleanly across physical electronics/RF hardware and onboard AI autonomy: sub-GHz telemetry, dual power cut-off, RAL buoy/target vision, autonomous routing, and 3-file jury logging.",
-          tr: "Fiziksel elektronik/RF donanımı ile araç üstü yapay zekâ otonomisinin bütünleştiği birim: sub-GHz telemetri, çift güç kesici, RAL şamandıra/hedef tespiti ve 3 dosyalı kayıt hattı."
+          en: "Electrical architecture, power distribution, battery sizing, dual hardware kill-switch safety, and compliant selectable sub-GHz RF telemetry for open-water operations.",
+          tr: "Elektrik mimarisi, güç dağıtımı, batarya boyutlandırma, çift donanımsal güç kesici güvenliği ve açık su görevleri için yasaksız sub-GHz RF telemetri hattı."
         },
         bullets: {
-          en: ["Power distribution, circuits & power budget (V/A/W)", "Selectable sub-GHz RF & dual hardware kill-switch", "Onboard RAL vision & Courses 1–3 autonomous nav", "Jury USB coordinate loader & ≥1 Hz 3-file logger"],
-          tr: ["Güç dağıtımı, devreler ve güç bütçesi (V/A/W)", "Kanal seçilebilir sub-GHz RF ve çift güç kesici", "Araç üstü RAL görüntü işleme ve Parkur 1–3 otonomi", "Jüri USB yükleyici ve ≥1 Hz 3 dosyalı kayıtçı"]
+          en: ["Total V/A/W power budget & battery selection", "ESC/motor wiring, fusing & power distribution", "Physical red + remote RF hardware kill-switch", "Selectable sub-GHz RF link & blind-tent GCS"],
+          tr: ["Toplam V/A/W güç bütçesi ve batarya seçimi", "ESC/motor kablolama, sigorta ve güç dağıtımı", "Fiziksel kırmızı + uzaktan RF donanımsal güç kesici", "Kanal seçilebilir sub-GHz RF ve kapalı çadır YKİ"]
         }
       },
       {
         code: "03",
-        name: { en: "Simulation & Digital Twin", tr: "Simülasyon & Dijital İkiz" },
+        name: { en: "Simulation & Autonomy", tr: "Simülasyon & Otonomi" },
         desc: {
-          en: "ROS2 + Gazebo virtual sea environment replicating exact-scale TEKNOFEST 2027 courses and Sea State 2 wave dynamics to validate autonomy before touching the water.",
-          tr: "Suya inmeden önce otonomi ve kontrol algoritmalarını doğrulamak için birebir ölçekli TEKNOFEST 2027 parkurları ve Sea State 2 dalga ortamını kuran ROS2 + Gazebo dijital ikizi."
+          en: "ROS2 + Gazebo (VRX) Sea State 2 virtual environment paired with 100% onboard AI vision, RAL buoy/target detection, Courses 1–3 autonomous navigation, and ≥1 Hz 3-file jury logging.",
+          tr: "ROS2 + Gazebo (VRX) Sea State 2 sanal deniz ortamı ile %100 araç üstü AI görüntü işleme, RAL şamandıra/hedef tespiti, Parkur 1–3 otonomisi ve ≥1 Hz 3 dosyalı kayıt hattı."
         },
         bullets: {
-          en: ["URDF hull model, inertia & hydrodynamic damping", "Sea State 2 wave, wind & exact-scale RAL courses", "Hardware-software ROS2 bridge & sensor streams", "Mandatory 26 Mar 2027 CDR simulation validation"],
-          tr: ["URDF gövde modeli, atalet ve hidrodinamik katsayılar", "Sea State 2 dalga, rüzgar ve birebir RAL parkurları", "Donanım-yazılım ROS2 köprüsü ve sensör akışı", "26 Mart 2027 KTR simülasyon doğrulama videosu"]
+          en: ["ROS2 + Gazebo Sea State 2 & RAL course twin", "Mandatory 26 Mar 2027 CDR simulation video", "100% onboard RAL vision & Courses 1–3 autonomy", "Jury USB coordinate loader & ≥1 Hz 3-file logger"],
+          tr: ["ROS2 + Gazebo Sea State 2 ve RAL parkur ikizi", "26 Mart 2027 zorunlu KTR simülasyon videosu", "%100 araç üstü RAL görüntü işleme ve Parkur 1–3 otonomi", "Jüri USB koordinat yükleyici ve ≥1 Hz 3 dosyalı kayıtçı"]
         }
       },
       {
         code: "04",
-        name: { en: "Operations & Sponsorship", tr: "Operasyon & Sponsorluk" },
+        name: { en: "Operations", tr: "Operasyon" },
         desc: {
-          en: "Competition governance, rulebook compliance, technical report quality control, external sponsorships, and finals logistics keeping engineering teams focused on building.",
+          en: "Competition governance, rulebook compliance, technical report quality assurance, external sponsorships, and finals logistics keeping engineering focused on building.",
           tr: "Yarışma süreci yönetimi, şartname uyumu, teknik rapor son kontrolü, sponsorluk görüşmeleri ve mühendislik ekibinin üretime odaklanmasını sağlayan saha lojistiği."
         },
         bullets: {
@@ -1303,24 +1320,19 @@
 
     const CREW = [
       {
-        nick: "0s1", dept: "01", tag: { en: "CAPTAIN", tr: "KAPTAN" },
-        depts: { en: "01 USV Design · 03 Simulation", tr: "01 İDA Tasarım · 03 Simülasyon" },
-        bio: { en: "Hull design, Rhino CAD, OpenFOAM CFD, fabrication, power/system selection & Gazebo sea-state modeling.", tr: "Gövde tasarımı, Rhino CAD, OpenFOAM CFD, üretim, sistem/batarya seçimi ve Gazebo deniz ortamı." }
+        nick: "0s1",
+        dept: "01",
+        depts: { en: "01 // Design & Mechanics", tr: "01 // Tasarım & Mekanik" }
       },
       {
-        nick: "Paşa", dept: "02", tag: { en: "ELECTRONICS", tr: "ELEKTRONİK" },
-        depts: { en: "02 Comms & Autonomy · 03 Simulation", tr: "02 Haberleşme & Otonomi · 03 Simülasyon" },
-        bio: { en: "Embedded wiring, power distribution, sub-GHz RF comms, dual kill-switch, simulation setup & field ops.", tr: "Elektronik kablolama, güç dağıtımı, sub-GHz RF haberleşme, çift güç kesici, simülasyon ve saha." }
+        nick: "paşa",
+        dept: "02",
+        depts: { en: "02 // Comms & Energy", tr: "02 // Haberleşme & Enerji" }
       },
       {
-        nick: "Toad", dept: "02", tag: { en: "AUTONOMY", tr: "OTONOMİ" },
-        depts: { en: "02 Comms & Autonomy · 03 Simulation", tr: "02 Haberleşme & Otonomi · 03 Simülasyon" },
-        bio: { en: "Onboard AI vision training, RAL buoy/target detection, autonomous navigation, GCS & automated logging.", tr: "Araç üstü AI görüntü işleme, RAL şamandıra/hedef tespiti, otonom rota, YKİ ve otomatik kayıtçı." }
-      },
-      {
-        nick: "Zeros", dept: "04", tag: { en: "OPERATIONS", tr: "OPERASYON" },
-        depts: { en: "04 Operations", tr: "04 Operasyon" },
-        bio: { en: "Communication officer, rulebook compliance, progress tracking, report QA, sponsorship & marketing.", tr: "İletişim sorumlusu, şartname takibi, ilerleme kontrolü, rapor son kontrolü, sponsorluk ve tanıtım." }
+        nick: "Zeros",
+        dept: "04",
+        depts: { en: "04 // Operations", tr: "04 // Operasyon" }
       }
     ];
 
@@ -1889,13 +1901,13 @@
         <article class="crew-card" style="--crew-c:${DEPT_COLORS[m.dept]};">
           <div class="crew-card-top">
             <span>HuRV-${m.dept}</span>
-            <span>${m.tag[lang]}</span>
+            <span>DEPT ${m.dept}</span>
           </div>
+          
           <div>
             <div class="crew-nick">${m.nick}</div>
             <div class="crew-depts">${m.depts[lang]}</div>
           </div>
-          <p class="crew-bio">${m.bio[lang]}</p>
         </article>
       `).join("");
     }
